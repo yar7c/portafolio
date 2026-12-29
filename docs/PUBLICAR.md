@@ -4,12 +4,11 @@
 
 ## Antes de empezar
 
-Cuatro cosas que conviene decidir mientras no haya nada subido:
+Tres cosas que conviene revisar antes de publicar:
 
 1. **Nombre y visibilidad.** La propuesta del plan es `portafolio`, público.
 2. **Autor de los commits.** GitHub los atribuye por su correo: comprueba que `git log -1 --format=%ae` está en la cuenta `yar7c` (Settings → Emails). Si está en otra cuenta, saldrán a su nombre.
-3. **Ruta local en los documentos.** `CLAUDE.md` y `docs/PLAN.md` nombran una carpeta de tu equipo, con tu usuario de Windows. Está también en el historial: quitarla de ahí exige reescribirlo, y solo es razonable antes de subir.
-4. **Fuentes de NextGrade.** El prototipo pide sus fuentes a Google (`fonts.googleapis.com`) al cargarse dentro de la página. Para evitarlo hay que cambiar el prototipo de NextGrade.
+3. **Fuentes de NextGrade.** El prototipo pide sus fuentes a Google (`fonts.googleapis.com`) al cargarse dentro de la página. Para evitarlo hay que cambiar el prototipo de NextGrade.
 
 ## 1. Comprobar
 
@@ -31,6 +30,7 @@ En <https://github.com/new>, con la sesión de `yar7c`:
 ## 3. Subir las ramas
 
 ```sh
+# Solo si `git remote -v` no muestra `origin`:
 git remote add origin https://yar7c@github.com/yar7c/portafolio.git
 git push -u origin main
 git push -u origin desarrollo test stage devport
