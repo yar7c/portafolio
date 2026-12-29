@@ -117,25 +117,6 @@
   .list > .current :is(.name, .summary) { translate: 0.875rem; }
   .list > .current { background: var(--text); color: var(--bg); }
   .list > .current :is(.summary, .state) { color: inherit; }
-
-  /* Con uno solo, la fila ocupa todo el alto de la captura: un bloque de tinta. */
-  .list:has(> li:only-child) { display: grid; align-self: stretch; border: 0; }
-
-  .list > li:only-child {
-    grid-template-columns: minmax(0, 1fr) auto auto;
-    grid-template-rows: auto auto 1fr;
-    align-items: end;
-    padding: 1.5rem;
-    border: 0;
-    border-radius: 1rem;
-  }
-
-  .list > li:only-child .name { grid-area: 1 / 1 / 2 / -1; font-size: var(--text-h3); letter-spacing: -0.025em; }
-  .list > li:only-child .summary { grid-area: 2 / 1 / 3 / -1; }
-  .list > li:only-child .tech { grid-area: 3 / 1; }
-  .list > li:only-child .state { grid-area: 3 / 2; }
-  .list > li:only-child .open { grid-area: 3 / 3; }
-  .list > li:only-child :is(.name, .summary) { translate: none; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
