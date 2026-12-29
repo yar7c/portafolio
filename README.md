@@ -2,7 +2,18 @@
 
 Portafolio web de Eric Bocanegra, construido con Next.js por etapas.
 
-> **Estado:** etapa 0 (repositorio y documentos). Todavía no hay aplicación.
+> **Estado:** etapa 1 (base). La aplicación arranca con sus colores, tipografía y tema.
+
+## Comandos
+
+Solo pnpm.
+
+| Comando | Qué hace |
+|---|---|
+| `pnpm install` | Instala las dependencias |
+| `pnpm dev` | Servidor de desarrollo |
+| `pnpm check` | Tipos, lint, pruebas y compilación |
+| `pnpm start` | Sirve lo compilado |
 
 ## Documentos
 

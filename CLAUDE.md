@@ -21,6 +21,7 @@ Portafolio de presentación en Next.js. Antes de construir, lee `docs/PLAN.md` (
 
 ## Convenciones
 
+- Antes de usar una API de Next.js, consulta la documentación de la versión instalada en `node_modules/next/dist/docs/`.
 - Interfaz, comentarios y documentos en español; nombres del código en inglés.
 - TypeScript estricto.
 

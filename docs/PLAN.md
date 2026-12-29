@@ -1,6 +1,6 @@
 # Plan de construcción del portafolio
 
-> **Estado:** etapa 0 hecha; sigue la 1 (28-12-2026).
+> **Estado:** etapas 0 y 1 hechas; sigue la 2 (28-12-2026).
 > **Referencia visual y de contenido:** el prototipo en HTML, CSS y JavaScript (fuera de este repositorio).
 
 ## Idea

@@ -1,0 +1,147 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": [
+    "typescript",
+    "react",
+    "nextjs",
+    "jsx-a11y"
+  ],
+  "categories": {
+    "correctness": "error"
+  },
+  "ignorePatterns": [
+    ".next/**",
+    "next-env.d.ts"
+  ],
+  "overrides": [
+    {
+      "files": [
+        "src/domain/**"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "react",
+                  "react-dom",
+                  "next",
+                  "next/**",
+                  "next-themes",
+                  "@/**",
+                  "../**"
+                ],
+                "message": "domain no importa nada: solo reglas puras."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "src/data/**"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "react",
+                  "react-dom",
+                  "next",
+                  "next/**",
+                  "next-themes",
+                  "@/app/**",
+                  "@/modules/**",
+                  "@/components/**",
+                  "@/services/**",
+                  "../**"
+                ],
+                "message": "data solo importa tipos de domain."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "src/services/**"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "react",
+                  "react-dom",
+                  "next-themes",
+                  "@/app/**",
+                  "@/modules/**",
+                  "@/components/**",
+                  "@/data/**",
+                  "../**"
+                ],
+                "message": "services solo importa domain."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "src/components/**"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "@/app/**",
+                  "@/modules/**",
+                  "@/services/**",
+                  "@/domain/**",
+                  "@/data/**",
+                  "../**"
+                ],
+                "message": "components/ui no importa nada del proyecto."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "src/modules/**"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "@/app/**",
+                  "@/modules/**",
+                  "../**"
+                ],
+                "message": "Un módulo no importa otro módulo: se juntan en app."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
