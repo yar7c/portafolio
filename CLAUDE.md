@@ -34,5 +34,6 @@ Referencia: el prototipo en HTML, CSS y JavaScript con el que se diseñó (conge
 - El único proyecto que se muestra es NextGrade, con su prototipo navegable.
 - Sin teléfono, ciudad, referencias personales ni Power BI.
 - Una acción, un solo control.
+- Cada proyecto se amplía solo desde su fila o su botón "Ampliar"; la captura y el espacio de alrededor no responden.
 - Revisar primero a 1280 × 600; después móvil.
 - Una sola versión de cada archivo, sin copias de respaldo.
