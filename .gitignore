@@ -10,3 +10,5 @@ coverage/
 *.tsbuildinfo
 next-env.d.ts
 .DS_Store
+# Lo crea `next dev` para sus avisos a agentes; las reglas del proyecto están en CLAUDE.md.
+AGENTS.md
