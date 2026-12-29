@@ -6,7 +6,12 @@ export function Panel({ bar, children }: { bar: ReactNode; children: ReactNode }
   return (
     <div className={`paper ${styles.box}`}>
       <div className={styles.bar}>{bar}</div>
-      <div className={styles.body}>{children}</div>
+      {children}
     </div>
   );
+}
+
+/** El contenido con su margen, para lo que no va de borde a borde. */
+export function PanelBody({ children }: { children: ReactNode }) {
+  return <div className={styles.body}>{children}</div>;
 }

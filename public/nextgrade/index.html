@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NextGrade · prototipo</title>
+<style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<meta name="claude:search" content="NextGrade, una app académica universitaria con dos espacios separados. El estudiante organiza tareas, revisa y simula notas y pide revisión de una nota, sigue su plan de carrera y consulta su historial; el profesor matricula, reparte la ponderación, califica, corrige y cierra materias. Cada materia tiene su color y su icono; hay buscador general, tema claro y tema oscuro.">
+<script>try{const t=localStorage.getItem('nextgrade_tema');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500..800&family=Lexend:wght@500..700&display=swap">
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="estudiante.css"><link rel="stylesheet" href="profesor.css">
+</head><body>
+<div id="acceso" class="acc" hidden></div>
+<button class="velo" data-a="menu" aria-label="Cerrar menú"></button>
+<div id="app" hidden><aside id="side" aria-label="Menú"></aside><div>
+<header><button class="btn g q ham" data-a="menu" aria-label="Abrir menú"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><p id="per"></p><button class="bq" id="buscar" data-a="buscar" aria-label="Buscar, Ctrl K"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14M20 20l-4-4"/></svg><span>Buscar</span><kbd>Ctrl K</kbd></button><button class="btn g q" id="tema" data-a="tema"></button><button class="btn g q bell" id="bell" data-a="avisos" aria-haspopup="true" aria-expanded="false"></button><span class="hsep"></span><button class="usr" id="cta" data-a="cuenta" aria-haspopup="true" aria-expanded="false" aria-label="Menú de la cuenta"></button></header>
+<main id="main"></main></div></div>
+<div id="pop" hidden></div><dialog id="dlg"></dialog><dialog id="bus" aria-label="Buscar"></dialog><dialog id="sheet" aria-label="Detalle"></dialog><div id="tip" popover="manual" aria-hidden="true"></div><div id="toast" role="status" popover="manual" hidden></div>
+<script src="base.js"></script><script src="acceso.js"></script><script src="dibujos.js"></script><script src="acta.js"></script><script src="estudiante.js"></script><script src="profesor.js"></script>
+<script>arrancar()</script>
+</body></html>

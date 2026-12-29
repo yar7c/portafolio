@@ -1,6 +1,6 @@
 # Plan de construcción del portafolio
 
-> **Estado:** etapas 0 a 4 hechas; sigue la 5 (28-12-2026).
+> **Estado:** etapas 0 a 5 hechas; sigue la 6 (28-12-2026).
 > **Referencia visual y de contenido:** el prototipo en HTML, CSS y JavaScript (fuera de este repositorio).
 
 ## Idea
@@ -53,7 +53,7 @@ portafolio/
     ├── modules/           una carpeta por sección, con su index.ts
     │   ├── cabecera/      Header, ThemeToggle, MobileMenu, useScrollSpy, useMenu
     │   ├── portada/       Hero, HeroTitle, Terminal, useTerminal
-    │   ├── proyecto/      ProjectWindow, useProjectWindow
+    │   ├── proyecto/      ProjectWindow, ProjectStack, useProjectWindow
     │   ├── tablero/       TechBoard, TechName, useBoard
     │   ├── metodologia/   Method
     │   ├── interfaz/      InterfaceDemo, useInterfaceDemo

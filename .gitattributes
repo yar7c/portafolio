@@ -1,2 +1,4 @@
 * text=auto eol=lf
 *.woff2 binary
+# El prototipo de NextGrade va tal cual, con sus finales de línea.
+public/nextgrade/** -text

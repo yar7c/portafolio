@@ -10,9 +10,14 @@ type ButtonProps = {
   | ({ href?: undefined } & ButtonHTMLAttributes<HTMLButtonElement>)
 );
 
+/** Las clases del botón, para lo que solo lo parece (como una portada pulsable). */
+export function buttonClass(variant: 'solid' | 'line' = 'solid', className?: string): string {
+  return [styles.button, variant === 'line' && styles.line, className].filter(Boolean).join(' ');
+}
+
 /** Un botón o, si lleva `href`, un enlace con la misma forma. */
 export function Button({ variant = 'solid', className, children, ...props }: ButtonProps) {
-  const classes = [styles.button, variant === 'line' && styles.line, className].filter(Boolean).join(' ');
+  const classes = buttonClass(variant, className);
 
   if (props.href !== undefined) {
     return (

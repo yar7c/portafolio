@@ -2,7 +2,7 @@
 
 Portafolio web de Eric Bocanegra, construido con Next.js por etapas.
 
-> **Estado:** etapa 4 (tablero y metodología). Faltan NextGrade y las demos, que tienen solo su título.
+> **Estado:** etapa 5 (NextGrade). Faltan las demos, que tienen solo su título.
 
 ## Comandos
 

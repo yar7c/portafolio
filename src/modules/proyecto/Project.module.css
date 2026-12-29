@@ -1,0 +1,38 @@
+.stage { position: relative; height: clamp(19rem, calc(100svh - 18rem), 40rem); overflow: clip; }
+
+@media (max-width: 40rem) {
+  .stage { height: clamp(19rem, calc(100svh - 20rem), 40rem); }
+}
+
+/* En reposo va en blanco y negro, como el resto de la página; al señalarlo o
+   probarlo toma sus colores. */
+.stage iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  transform-origin: 0 0;
+  filter: grayscale(1);
+  transition: filter 450ms var(--ease-out-soft);
+}
+
+.stage iframe:not([inert]) { filter: none; }
+.stage iframe[inert] { pointer-events: none; }
+
+.start { position: absolute; inset: 0; display: grid; place-items: end center; padding: 0 1rem 1.25rem; }
+.start > span { transition: translate var(--base) var(--ease-out-soft), scale var(--fast) var(--ease-out-soft); }
+.start:focus-visible { outline-offset: -4px; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-left: auto; }
+.actions .action { min-height: 2.5rem; padding-block: 0.25rem; font-size: var(--text-ui); }
+
+@media (pointer: coarse) {
+  .actions .action { min-height: 2.75rem; }
+}
+
+@media (hover: hover) {
+  .stage:hover iframe { filter: none; }
+  .start:hover > span { translate: 0 -3px; }
+}

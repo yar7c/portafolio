@@ -4,11 +4,28 @@ Registro de cada etapa: qué se hizo y por qué. Las entradas más recientes van
 
 | # | Fecha | Etapa | Estado |
 |---|---|---|---|
+| 5 | 2026-12-28 | NextGrade | Completada |
 | 4 | 2026-12-28 | Tablero y metodología | Completada |
 | 3 | 2026-12-28 | Marco | Completada |
 | 2 | 2026-12-28 | Datos y piezas | Completada |
 | 1 | 2026-12-28 | Base | Completada |
 | 0 | 2026-12-28 | Repositorio y documentos | Completada |
+
+---
+
+## Etapa 5 — NextGrade
+
+**Estado:** completada.
+
+**Motivo:** es el proyecto que se muestra, y se enseña funcionando.
+
+**Cambios:** `public/nextgrade/` es una copia sin cambios del prototipo (`.gitattributes` la deja con sus finales de línea y el lint no la revisa). Módulo `proyecto`: ventana en reposo, "Probar el prototipo", "Terminar", tres vistas sin entradas en el historial, "Pantalla completa" y las tecnologías junto al título. La escala del marco está en `domain/frame.ts`.
+
+Única diferencia con el prototipo: la vista "Acceso" se carga sin `#` al final. Con el fragmento vacío el navegador desplazaba también la página y el selector de vistas quedaba fuera.
+
+**Verificación:** `pnpm check` pasa. A 1280 × 600, 390 × 844 y 320 px, en claro y oscuro, la sección mide igual que en el prototipo. Probados en Chromium: probar y terminar, cambio de vista, salida de la vista, teclado, rueda, deslizamiento con toques emulados, pantalla completa, movimiento reducido y sin JavaScript. Con contenido real, cada enlace del menú marca su sección, "Proyecto" incluido. Sin fallos de accesibilidad automática (axe no entra en el marco: el interior de NextGrade no se revisó) ni mensajes en consola.
+
+Hasta la etapa 6, a 390 px, al bajar a mano hasta las demos vacías el menú marca "Contacto": la página ya está en su final.
 
 ---
 
@@ -22,7 +39,7 @@ Registro de cada etapa: qué se hizo y por qué. Las entradas más recientes van
 
 Única diferencia con el prototipo: si el tablero ya está a la vista cuando llega el JavaScript, las fichas no se esconden para volver a entrar; solo hace el paseo el marcador.
 
-**Verificación:** `pnpm check` pasa. A 1280 × 600, 390 × 844 y 320 px, en claro y oscuro, las dos secciones miden igual que en el prototipo. El paseo sigue la misma secuencia y dura lo mismo. Probados en Chrome: ratón, barrido rápido, flechas, toque emulado, gesto que corta el paseo, nombre largo a 320 px, cambio de ancho, movimiento reducido y sin JavaScript. Sin fallos de accesibilidad automática ni mensajes en consola, tampoco en desarrollo.
+**Verificación:** `pnpm check` pasa. A 1280 × 600, 390 × 844 y 320 px, en claro y oscuro, las dos secciones miden igual que en el prototipo. El paseo sigue la misma secuencia y dura lo mismo. Probados en Chromium: ratón, barrido rápido, flechas, toque emulado, gesto que corta el paseo, nombre largo a 320 px, cambio de ancho, movimiento reducido y sin JavaScript. Sin fallos de accesibilidad automática ni mensajes en consola, tampoco en desarrollo.
 
 ---
 
@@ -41,7 +58,7 @@ Diferencias con el prototipo, todas para no dar saltos al cargar o por accesibil
 - La terminal se pinta vacía hasta que empieza a escribir. Sin JavaScript muestra sus dos primeras líneas.
 - "Copiar correo" es el nombre del botón solo en reposo: al avisar "Copiado", el nombre coincide con lo que se lee.
 
-**Verificación:** `pnpm check` pasa. Comparada con el prototipo a 1280 × 600, 390 × 844 y 320 px, en claro y oscuro; el pie mide igual en las seis combinaciones. Probados en Chrome: marcado del menú y píldora, "Menú" (elegir, tocar fuera, Escape, salida del foco y ensanchar), foco en la cabecera sin desplazar la página, poco alto, salto al contenido, terminal, letras, tema, copiar y su alternativa, movimiento reducido y sin JavaScript. Sin fallos de accesibilidad automática ni mensajes en consola, tampoco de hidratación en desarrollo. El marcado del menú se probó dando alto a las secciones vacías: tal como están, son tan bajas que se marca la siguiente.
+**Verificación:** `pnpm check` pasa. Comparada con el prototipo a 1280 × 600, 390 × 844 y 320 px, en claro y oscuro; el pie mide igual en las seis combinaciones. Probados en Chromium: marcado del menú y píldora, "Menú" (elegir, tocar fuera, Escape, salida del foco y ensanchar), foco en la cabecera sin desplazar la página, poco alto, salto al contenido, terminal, letras, tema, copiar y su alternativa, movimiento reducido y sin JavaScript. Sin fallos de accesibilidad automática ni mensajes en consola, tampoco de hidratación en desarrollo. El marcado del menú se probó dando alto a las secciones vacías: tal como están, son tan bajas que se marca la siguiente.
 
 ---
 

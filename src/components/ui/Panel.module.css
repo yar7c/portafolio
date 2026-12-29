@@ -20,3 +20,16 @@
 }
 
 .body { padding: clamp(0.875rem, 3svh, 1.5rem); }
+
+/* En estrecho, el selector ocupa su fila y reparte el ancho por igual. */
+@media (max-width: 40rem) {
+  .bar fieldset {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: auto;
+    justify-content: stretch;
+    width: 100%;
+  }
+
+  .bar fieldset > * { padding-inline: 0.25rem; }
+}
