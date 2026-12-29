@@ -1,6 +1,6 @@
 # Cómo publicar
 
-> **Estado:** preparado, sin ejecutar (28-12-2026). Crear el repositorio, subir y desplegar requieren tu permiso. Los pasos de GitHub y Vercel no se han probado.
+> **Estado:** repositorio creado y `devport` subida (28-12-2026). Faltan las otras cuatro ramas, los pull requests y Vercel; cada paso requiere tu permiso.
 
 ## Antes de empezar
 
