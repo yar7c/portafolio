@@ -4,10 +4,25 @@ Registro de cada etapa: qué se hizo y por qué. Las entradas más recientes van
 
 | # | Fecha | Etapa | Estado |
 |---|---|---|---|
+| 4 | 2026-12-28 | Tablero y metodología | Completada |
 | 3 | 2026-12-28 | Marco | Completada |
 | 2 | 2026-12-28 | Datos y piezas | Completada |
 | 1 | 2026-12-28 | Base | Completada |
 | 0 | 2026-12-28 | Repositorio y documentos | Completada |
+
+---
+
+## Etapa 4 — Tablero y metodología
+
+**Estado:** completada.
+
+**Motivo:** son las dos secciones que dicen con qué y cómo se trabaja.
+
+**Cambios:** módulo `tablero` (21 logos en tres grupos, marcador que se desliza, nombre en grande letra a letra y paseo de entrada) y módulo `metodologia` (cinco pasos, solo con su título, y la línea que se llena al bajar). La regla para encoger un nombre largo está en `domain/board.ts`. `Reveal` puede ser un elemento de lista.
+
+Única diferencia con el prototipo: si el tablero ya está a la vista cuando llega el JavaScript, las fichas no se esconden para volver a entrar; solo hace el paseo el marcador.
+
+**Verificación:** `pnpm check` pasa. A 1280 × 600, 390 × 844 y 320 px, en claro y oscuro, las dos secciones miden igual que en el prototipo. El paseo sigue la misma secuencia y dura lo mismo. Probados en Chrome: ratón, barrido rápido, flechas, toque emulado, gesto que corta el paseo, nombre largo a 320 px, cambio de ancho, movimiento reducido y sin JavaScript. Sin fallos de accesibilidad automática ni mensajes en consola, tampoco en desarrollo.
 
 ---
 

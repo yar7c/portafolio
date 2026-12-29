@@ -1,0 +1,1 @@
+export { TechBoard } from './TechBoard';

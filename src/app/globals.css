@@ -66,6 +66,7 @@
     /* Radios: cuanto más dentro, más pequeño. */
     --r-field: clamp(1.25rem, 3vw, 2rem);
     --r-window: 1.125rem;
+    --r-card: 0.75rem;
 
     --fast: 160ms;
     --base: 280ms;

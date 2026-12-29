@@ -21,11 +21,7 @@
 .line > .inner::before { left: calc(var(--edge) - 0.4rem); }
 .line > .inner::after { right: calc(var(--edge) - 0.4rem); }
 
-/* Al llegar por un enlace, el título queda cerca de la cabecera y no a media pantalla. */
-.plain {
-  padding-top: var(--section);
-  scroll-margin-top: calc(1.5rem - var(--section));
-}
+.plain { padding-block: clamp(2rem, 7svh, 5rem) clamp(2rem, 6svh, 4rem); }
 
 .ink { margin-block: 0 var(--inset); }
 

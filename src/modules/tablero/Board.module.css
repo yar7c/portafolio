@@ -1,0 +1,114 @@
+/* La palabra: una sola línea de alto fijo. Lo que entra y sale se recorta. */
+.word {
+  --size: clamp(3rem, min(8vw, 12svh), 6rem);
+
+  position: relative;
+  overflow: clip;
+  height: calc(var(--size) * 1.25);
+  margin-bottom: clamp(0.5rem, 2svh, 1.5rem);
+  /* A este tamaño, las letras se separan solas del margen. */
+  margin-left: -0.04em;
+  font-size: var(--size);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+
+.name { position: absolute; inset: 0; }
+/* Sin alto propio: al reducir un nombre largo, la línea base no se mueve. */
+.name > span { line-height: 1; }
+.name > span > span { display: inline-block; white-space: pre; }
+
+/* El tablero. En estrecho, cada grupo es una columna; con sitio, una fila.
+   Capas: fondo de la ficha, marcador y logo. */
+.board {
+  --space: 0.375rem;
+  --key: clamp(2.75rem, 7.5svh, 3.75rem);
+  --logo: clamp(1.5rem, min(2.4vw, 4.5svh), 1.875rem);
+
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space);
+  min-width: 0;
+}
+
+.group {
+  display: grid;
+  align-content: start;
+  gap: var(--space);
+  min-width: 0;
+}
+
+/* Sin position con z-index, opacity ni transform: la ficha no debe crear una capa,
+   o el marcador no pasaría entre su fondo y su logo. */
+.key {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: var(--key);
+  border-radius: var(--r-card);
+  background: var(--soft);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.key:has(:focus-visible) { outline: 2px solid var(--text); outline-offset: 2px; }
+
+/* En blanco y mezclado: se invierte justo por donde pasa el marcador. */
+.key svg {
+  position: relative;
+  z-index: 2;
+  width: var(--logo);
+  height: var(--logo);
+  fill: #fff;
+  mix-blend-mode: difference;
+  transition: transform var(--fast) var(--ease-out-soft);
+}
+
+/* Los logos cuadrados y macizos pesan más: van algo más pequeños. */
+.key:is([data-icon='css'], [data-icon='javascript'], [data-icon='typescript']) svg { scale: 0.86; }
+
+.key:active svg { transform: scale(0.92); }
+
+/* Se desliza hasta la ficha señalada. */
+.marker {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  border-radius: var(--r-card);
+  background: var(--text);
+  pointer-events: none;
+}
+
+.marker[data-sliding] { transition: transform 320ms var(--ease-out-soft); }
+
+/* Mientras entran las fichas, el marcador espera. */
+.board[data-phase] .marker { visibility: hidden; }
+.board[data-phase='waiting'] .group { opacity: 0; }
+
+/* Sin JavaScript no hay marcador: se rellena la ficha elegida. */
+.board:not([data-live]) .marker { display: none; }
+.board:not([data-live]) .key:has(:checked) { background: var(--text); }
+
+@media (min-width: 36rem) {
+  .board {
+    --space: 0.5rem;
+    --key: clamp(3.5rem, 13svh, 7rem);
+
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .group { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+}
+
+@media (forced-colors: active) {
+  .key { border: 1px solid CanvasText; }
+  .key svg { fill: CanvasText; mix-blend-mode: normal; }
+  .marker { border: 3px solid Highlight; background: none; }
+  .board:not([data-live]) .key:has(:checked) { border: 3px solid Highlight; }
+}

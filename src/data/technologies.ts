@@ -7,6 +7,12 @@ export const TECH_GROUPS: readonly { id: TechGroup; label: string }[] = [
   { id: 'herramientas', label: 'Herramientas' },
 ];
 
+/** La que el tablero muestra al llegar. */
+export const FEATURED_TECHNOLOGY = 'React';
+
+/** Paradas del paseo de entrada del tablero: fichas de grupos distintos. */
+export const TOUR_STOPS: readonly string[] = ['HTML', 'Java', 'Git'];
+
 /** La única lista de tecnologías del sitio. */
 export const TECHNOLOGIES: readonly Technology[] = [
   { name: 'HTML', group: 'frontend', icon: 'html5' },

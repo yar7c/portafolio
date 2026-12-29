@@ -1,6 +1,13 @@
 'use client';
 
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react';
+
+interface RevealProps {
+  as?: 'div' | 'li';
+  children: ReactNode;
+  className?: string;
+  style?: CSSProperties;
+}
 
 let observer: IntersectionObserver | undefined;
 
@@ -12,7 +19,7 @@ function sharedObserver(): IntersectionObserver {
         .filter((entry) => entry.isIntersecting)
         .forEach(({ target }, order) => {
           observer?.unobserve(target);
-          (target as HTMLElement).style.opacity = '';
+          (target as HTMLElement).style.removeProperty('opacity');
           target.animate(
             [{ opacity: 0, transform: 'translateY(2rem)' }, { opacity: 1, transform: 'none' }],
             { duration: 700, delay: order * 90, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'backwards' },
@@ -28,8 +35,8 @@ function sharedObserver(): IntersectionObserver {
  * El contenido sube al llegar a él, una sola vez. Sin JavaScript, con movimiento
  * reducido o si ya estaba a la vista al cargar, se ve desde el principio.
  */
-export function Reveal({ children, className }: { children: ReactNode; className?: string }) {
-  const ref = useRef<HTMLDivElement>(null);
+export function Reveal({ as: Tag = 'div', children, className, style }: RevealProps) {
+  const ref = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     const node = ref.current;
@@ -41,13 +48,19 @@ export function Reveal({ children, className }: { children: ReactNode; className
     watcher.observe(node);
     return () => {
       watcher.unobserve(node);
-      node.style.opacity = '';
+      node.style.removeProperty('opacity');
     };
   }, []);
 
   return (
-    <div ref={ref} className={className}>
+    <Tag
+      ref={(node: HTMLElement | null) => {
+        ref.current = node;
+      }}
+      className={className}
+      style={style}
+    >
       {children}
-    </div>
+    </Tag>
   );
 }
