@@ -13,6 +13,6 @@ export const SITE = {
   email: 'ericjahirbm@gmail.com',
   github: 'https://github.com/yar7c',
   title: 'Eric Bocanegra · Desarrollador web junior',
-  description: 'Desarrollador web junior. Frontend y backend, con experiencia en agentes de IA y herramientas de terminal.',
+  description: 'Desarrollador web junior. Frontend, backend y flujos de desarrollo con agentes de IA y herramientas CLI (Claude Code, Git, Warp).',
   themeColor: { light: '#ffffff', dark: '#0a0a0a' },
 } as const;
