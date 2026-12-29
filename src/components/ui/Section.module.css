@@ -23,9 +23,7 @@
 
 .plain { padding-block: clamp(2rem, 7svh, 5rem) clamp(2rem, 6svh, 4rem); }
 
-.ink { margin-block: 0 var(--inset); }
-
-.head { display: grid; gap: 0.75rem; margin-bottom: clamp(1rem, 3svh, 2rem); }
+.head { margin-bottom: clamp(1rem, 3svh, 2rem); }
 
 .title {
   font-size: clamp(1.5rem, min(2.6vw, 5.5svh), 2.25rem);
@@ -33,19 +31,6 @@
   letter-spacing: -0.035em;
 }
 
-/* El campo se abre al entrar. */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .ink { animation: open-field linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
-  }
-}
-
-@keyframes open-field {
-  from { scale: 0.93; }
-  to { scale: 1; }
-}
-
 @media (min-width: 64rem) {
   .section { --pad: clamp(1.25rem, 4svh, 4.5rem); }
-  .head { grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 2rem; }
 }

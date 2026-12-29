@@ -5,12 +5,12 @@ import { InterfaceDemo } from '@/modules/interfaz';
 import { Method } from '@/modules/metodologia';
 import { Footer } from '@/modules/pie';
 import { Hero } from '@/modules/portada';
-import { ProjectStack, ProjectWindow } from '@/modules/proyecto';
+import { ProjectList } from '@/modules/proyecto';
 import { ServerDemo } from '@/modules/servidor';
 import { TechBoard } from '@/modules/tablero';
 
 export default function Home() {
-  const { project, technologies, method, demos } = SECTIONS;
+  const { projects, technologies, method, demos } = SECTIONS;
 
   return (
     <>
@@ -18,8 +18,8 @@ export default function Home() {
       <Header />
       <main id="contenido" tabIndex={-1}>
         <Hero />
-        <Section id={project.id} title={project.title} surface="ink" aside={<ProjectStack />}>
-          <ProjectWindow />
+        <Section id={projects.id} title={projects.title}>
+          <ProjectList />
         </Section>
         <Section id={technologies.id} title={technologies.title} surface="plain">
           <TechBoard labelledBy={`t-${technologies.id}`} />

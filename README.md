@@ -70,7 +70,8 @@ Las rutas parten de `src/`.
 | Tecnologías del tablero | `data/technologies.ts` (caben siete por grupo en una fila) |
 | Un logo nuevo | `components/ui/icons.ts`, y el tipo `TechIcon` en `domain/technologies.ts` |
 | Pasos de la metodología | `data/method.ts`; si dejan de ser cinco, también `modules/metodologia/Method.module.css` |
-| NextGrade: nota, vistas y tecnologías | `data/project.ts` |
+| Proyectos: nombre, frase, estado, tecnologías, vistas y la nota de debajo | `data/projects.ts` |
+| Captura de cada proyecto | `public/capturas/`, en la raíz; su ruta y tamaño, en `data/projects.ts` |
 | Prototipo de NextGrade | `public/nextgrade/`, en la raíz (es una copia) |
 | Textos de las demos | `data/demos.ts` |
 | Ejemplos de la terminal | `data/terminal.ts` |

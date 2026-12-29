@@ -1,38 +1,151 @@
-.stage { position: relative; height: clamp(19rem, calc(100svh - 18rem), 40rem); overflow: clip; }
+/* Una fila por proyecto. Con sitio, al lado se ve la captura del señalado. */
+.layout { position: relative; display: grid; gap: 0.75rem; }
+.list { border-bottom: 1px solid var(--line); }
 
-@media (max-width: 40rem) {
-  .stage { height: clamp(19rem, calc(100svh - 20rem), 40rem); }
+.list > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.125rem 1rem;
+  padding: 0.625rem 0;
+  border-top: 1px solid var(--line);
+  font-size: var(--text-ui);
+  line-height: 1.4;
 }
 
-/* En reposo va en blanco y negro, como el resto de la página; al señalarlo o
-   probarlo toma sus colores. */
-.stage iframe {
+.name { font-size: var(--text-body); line-height: 1.2; letter-spacing: -0.02em; }
+.summary { grid-area: 2 / 1 / 3 / -1; color: var(--muted); }
+.tech { grid-area: 3 / 1; display: flex; gap: 0.75rem; }
+.tech > li { position: relative; }
+.state { grid-area: 3 / 2; color: var(--muted); text-align: right; }
+
+/* "Ampliar" cubre la fila entera. */
+.open { grid-area: 1 / 2; font-weight: 600; text-align: right; }
+.open::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+.open:focus-visible { outline: none; }
+.list > li:has(.open:focus-visible) { outline: 2px solid var(--text); outline-offset: 3px; }
+
+/* Con un solo proyecto, cubre también la captura. */
+.list > li:only-child { position: static; }
+
+.view {
+  position: relative;
+  display: none;
+  aspect-ratio: 8 / 5;
+  overflow: clip;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--soft);
+}
+
+/* Con un solo proyecto, la captura se ve a cualquier ancho. */
+.list:has(> li:only-child) + .view { display: block; }
+
+.view > img {
   position: absolute;
-  top: 0;
-  left: 0;
+  inset: 0;
   width: 100%;
   height: 100%;
-  border: 0;
-  transform-origin: 0 0;
+  object-fit: cover;
   filter: grayscale(1);
-  transition: filter 450ms var(--ease-out-soft);
+  opacity: 0;
+  translate: 0 0.75rem;
+  transition: opacity var(--fast), translate var(--base) var(--ease-out-soft);
 }
 
-.stage iframe:not([inert]) { filter: none; }
-.stage iframe[inert] { pointer-events: none; }
+.view > .current { opacity: 1; translate: none; }
 
-.start { position: absolute; inset: 0; display: grid; place-items: end center; padding: 0 1rem 1.25rem; }
-.start > span { transition: translate var(--base) var(--ease-out-soft), scale var(--fast) var(--ease-out-soft); }
-.start:focus-visible { outline-offset: -4px; }
-
-.actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-left: auto; }
-.actions .action { min-height: 2.5rem; padding-block: 0.25rem; font-size: var(--text-ui); }
-
-@media (pointer: coarse) {
-  .actions .action { min-height: 2.75rem; }
+/* La ventana: casi toda la pantalla; en móvil, entera. */
+.dialog {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: auto;
+  border: 0;
+  background: var(--bg);
+  color: var(--text);
 }
 
-@media (hover: hover) {
-  .stage:hover iframe { filter: none; }
-  .start:hover > span { translate: 0 -3px; }
+.dialog::backdrop { background: var(--control); }
+.window { display: grid; grid-template-rows: auto minmax(0, 1fr); height: 100%; }
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding: 0.625rem 0.75rem;
+  border-bottom: 1px solid var(--line);
+  font-size: var(--text-ui);
+  font-weight: 600;
+}
+
+.bar > h3 { margin-right: auto; font-size: var(--text-body); line-height: 1.2; letter-spacing: -0.025em; }
+.bar .close { min-height: 2.75rem; padding-block: 0.25rem; font-size: var(--text-ui); }
+.stage { position: relative; overflow: clip; background: var(--soft); }
+.stage iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; transform-origin: 0 0; }
+
+/* La página no se mueve detrás, y el hueco de su barra toma el color del fondo. */
+:global(html):has(.dialog[open]) { overflow: hidden; scrollbar-gutter: stable; background: var(--control); }
+
+@media (max-width: 39.99rem) {
+  /* El nombre y "Cerrar" arriba; las vistas, en su propia línea. */
+  .bar .close { order: 1; }
+  .bar > fieldset { order: 2; display: grid; grid-auto-flow: column; grid-auto-columns: auto; justify-content: stretch; width: 100%; }
+  .bar > fieldset > * { padding-inline: 0.25rem; }
+}
+
+@media (min-width: 40rem) {
+  .list > li { grid-template-columns: minmax(0, 1fr) 6rem 6.5rem 4rem; }
+  .summary { grid-area: 2 / 1; }
+  .tech { grid-area: 1 / 2 / 3; }
+  .state { grid-area: 1 / 3 / 3; }
+  .open { grid-area: 1 / 4 / 3; }
+
+  .dialog { width: min(80rem, 100% - 3rem); height: calc(100dvh - 3rem); border: 1px solid var(--line); border-radius: 1rem; overflow: clip; }
+}
+
+@media (min-width: 64rem) {
+  .layout { grid-template-columns: minmax(0, 1fr) clamp(20rem, 31vw, 25rem); align-items: start; gap: 2rem; }
+  .view { display: block; }
+
+  .list > li { min-height: 3.875rem; padding: 0.5rem 0.875rem 0.5rem 0; transition: background-color var(--fast), color var(--fast); }
+  .name,
+  .summary { transition: translate var(--base) var(--ease-out-soft); }
+  .list > .current :is(.name, .summary) { translate: 0.875rem; }
+  .list > .current { background: var(--text); color: var(--bg); }
+  .list > .current :is(.summary, .state) { color: inherit; }
+
+  /* Con uno solo, la fila ocupa todo el alto de la captura: un bloque de tinta. */
+  .list:has(> li:only-child) { display: grid; align-self: stretch; border: 0; }
+
+  .list > li:only-child {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-rows: auto auto 1fr;
+    align-items: end;
+    padding: 1.5rem;
+    border: 0;
+    border-radius: 1rem;
+  }
+
+  .list > li:only-child .name { grid-area: 1 / 1 / 2 / -1; font-size: var(--text-h3); letter-spacing: -0.025em; }
+  .list > li:only-child .summary { grid-area: 2 / 1 / 3 / -1; }
+  .list > li:only-child .tech { grid-area: 3 / 1; }
+  .list > li:only-child .state { grid-area: 3 / 2; }
+  .list > li:only-child .open { grid-area: 3 / 3; }
+  .list > li:only-child :is(.name, .summary) { translate: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dialog[open] { animation: enlarge var(--base) var(--ease-out-soft); }
+}
+
+@keyframes enlarge {
+  from { opacity: 0; scale: 0.95; }
+}
+
+@media (forced-colors: active) {
+  .list > .current { outline: 2px solid Highlight; }
 }

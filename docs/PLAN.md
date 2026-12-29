@@ -1,6 +1,6 @@
 # Plan de construcción del portafolio
 
-> **Estado:** etapas 0 a 6 hechas y la 7 preparada en local (28-12-2026). **Pendientes el despliegue y las pruebas en Safari, Firefox y un teléfono**; los pasos están en `docs/PUBLICAR.md`.
+> **Estado:** etapas 0 a 6 hechas y la 7 preparada en local (28-12-2026); la 8, hecha (29-12-2026). **Pendientes el despliegue y las pruebas en Safari, Firefox y un teléfono**; los pasos están en `docs/PUBLICAR.md`.
 > **Referencia visual y de contenido:** el prototipo en HTML, CSS y JavaScript (fuera de este repositorio).
 
 ## Idea
@@ -46,6 +46,7 @@ portafolio/
 ├── .github/workflows/     check.yml
 ├── docs/                  PLAN.md, API.md, BITACORA.md, PUBLICAR.md
 ├── public/nextgrade/      el prototipo de NextGrade, tal cual
+├── public/capturas/       una captura por proyecto
 └── src/
     ├── app/               rutas y armado de la página
     │   ├── layout.tsx, page.tsx, globals.css
@@ -54,7 +55,7 @@ portafolio/
     ├── modules/           una carpeta por sección, con su index.ts
     │   ├── cabecera/      Header, ThemeToggle, MobileMenu, useScrollSpy, useMenu
     │   ├── portada/       Hero, HeroTitle, Terminal, useTerminal
-    │   ├── proyecto/      ProjectWindow, ProjectStack, useProjectWindow
+    │   ├── proyecto/      ProjectList, ProjectDialog, useProjectDialog
     │   ├── tablero/       TechBoard, TechName, useBoard
     │   ├── metodologia/   Method
     │   ├── interfaz/      InterfaceDemo, useInterfaceDemo
@@ -63,7 +64,7 @@ portafolio/
     ├── components/ui/     Section, Panel, Segmented, Button, Icon, Reveal
     ├── services/          salida al exterior: technologiesApi, clipboard
     ├── domain/            tipos y reglas puras, con sus pruebas
-    └── data/              contenido: technologies, site, sections, method, terminal, project, demos
+    └── data/              contenido: technologies, site, sections, method, terminal, projects, demos
 ```
 
 ### Capas
@@ -85,7 +86,7 @@ Un módulo nunca importa otro módulo: se juntan en `app/page.tsx`.
 |---|---|
 | `domain` | `isTechGroup`, `technologiesByGroup`, `activeSection` (qué marca el menú), `lineKind`, `tailwindClasses` |
 | `services` | `fetchTechnologies(group, { fail, signal })`, `copyText` |
-| hooks | `useScrollSpy`, `useMenu`, `useTerminal`, `useBoard`, `useProjectWindow`, `useInterfaceDemo`, `useServerRequest`, `useCopy` |
+| hooks | `useScrollSpy`, `useMenu`, `useTerminal`, `useBoard`, `useProjectDialog`, `useInterfaceDemo`, `useServerRequest`, `useCopy` |
 
 Recorrido de una petición: `ServerDemo` (clic) → `useServerRequest` (cargando, éxito o error) → `fetchTechnologies` → `route.ts` → `domain` → `data`.
 
@@ -105,9 +106,10 @@ Recorrido de una petición: `ServerDemo` (clic) → `useServerRequest` (cargando
 | 2 | Datos y piezas | `data/`, `domain/` con pruebas, `components/ui`, iconos | Las reglas tienen sus pruebas |
 | 3 | Marco | Cabecera y menú, portada y terminal, pie y copiar | Igual que el prototipo y usable con teclado |
 | 4 | Tablero | Tecnologías y metodología | El tablero responde a ratón, dedo y flechas |
-| 5 | NextGrade | `public/nextgrade/` y su ventana | El prototipo se prueba dentro y a pantalla completa |
+| 5 | NextGrade | `public/nextgrade/` y su ventana | El prototipo se prueba dentro de la página |
 | 6 | Demos | Interfaz; Servidor con la ruta y el servicio | Se cumple `docs/API.md`, con cargando, éxito y error |
 | 7 | Publicación | Metadatos, imagen al compartir, comprobación automática en cada pull request, despliegue | Hay dirección pública y se probó en Safari, Firefox y un teléfono |
+| 8 | Proyectos | Una fila por proyecto con su captura, y una ventana casi a pantalla completa | NextGrade se amplía, se cambia de vista y se cierra; otro proyecto es un elemento y su captura |
 
 ### Para cerrar cualquier etapa
 

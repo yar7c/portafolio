@@ -4,6 +4,7 @@ Registro de cada etapa: qué se hizo y por qué. Las entradas más recientes van
 
 | # | Fecha | Etapa | Estado |
 |---|---|---|---|
+| 8 | 2026-12-29 | Proyectos | Completada |
 | 7 | 2026-12-28 | Publicación | Preparada en local; falta desplegar y probar |
 | 6 | 2026-12-28 | Demos | Completada |
 | 5 | 2026-12-28 | NextGrade | Completada |
@@ -12,6 +13,25 @@ Registro de cada etapa: qué se hizo y por qué. Las entradas más recientes van
 | 2 | 2026-12-28 | Datos y piezas | Completada |
 | 1 | 2026-12-28 | Base | Completada |
 | 0 | 2026-12-28 | Repositorio y documentos | Completada |
+
+---
+
+## Etapa 8 — Proyectos
+
+**Estado:** completada.
+
+**Motivo:** mostrar NextGrade como en el prototipo y que otro proyecto sea solo un elemento más y su captura.
+
+**Cambios:** la sección pasa a llamarse "Proyectos" y va en papel. Módulo `proyecto` nuevo: una fila por proyecto (nombre, frase, logos, estado y "Ampliar"), la captura en blanco y negro al lado y una ventana (`<dialog>`) casi a pantalla completa, entera en móvil, con las vistas y "Cerrar". "Ampliar" sustituye a "Probar el prototipo", "Terminar" y "Pantalla completa". Los datos pasan a `data/projects.ts`. `Section` pierde el campo de tinta y el hueco a la derecha del título, que ya no se usaban.
+
+Propio de tener un solo proyecto, resuelto en CSS: la captura se ve a cualquier ancho y también abre la ventana, y desde 1024 px la fila es un bloque de tinta con el alto de la captura. Con dos o más vuelve a ser la fila del prototipo. Un proyecto con una sola vista no enseña el selector.
+
+**Verificación:** `pnpm check` pasa. En Chromium, a 1280 × 600, 1024 × 700, 768 × 900, 390 × 844 y 320 × 640 en claro, sin desbordes ni mensajes en consola, y el menú marca "Proyectos"; en oscuro, a 1280 × 600. En los cinco anchos se cambia a "Profesor" y "Acceso" sin llenar el historial, se cierra con "Cerrar" y con Escape (y pulsando fuera desde 640 px) y el foco vuelve a "Ampliar". Con pantalla táctil emulada, la ventana ocupa toda la pantalla a 390 y 320 px. Con movimiento reducido, la ventana entra sin animación. Sin fallos de accesibilidad automática en la página, con la ventana abierta y cerrada (sin revisar el interior del marco). Con un segundo proyecto temporal, la lista vuelve a filas, de 62 px a 1280. No se probó en Safari, Firefox ni en un teléfono.
+
+Queda así:
+
+- Con el foco dentro del prototipo, Escape no cierra la ventana; "Cerrar" y pulsar fuera, sí.
+- El prototipo necesita JavaScript: sin él no se enseña "Ampliar" y quedan la fila y la captura.
 
 ---
 

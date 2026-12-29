@@ -88,7 +88,7 @@ Desde entonces, `main` publica y las demás ramas y pull requests generan una vi
 
 ## 8. Comprobar lo publicado
 
-- La página en Safari, Firefox y un teléfono (**pendiente**: solo se probó en Chromium). Mira el tablero con el dedo, la línea de metodología y la de progreso, NextGrade (probar y pantalla completa) y las dos demos.
+- La página en Safari, Firefox y un teléfono (**pendiente**: solo se probó en Chromium). Mira el tablero con el dedo, la línea de metodología y la de progreso, NextGrade (ampliar, cambiar de vista y cerrar) y las dos demos.
 - La API, desde PowerShell:
 
   ```powershell

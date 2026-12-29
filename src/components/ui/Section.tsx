@@ -13,17 +13,12 @@ export function SectionTitle({ id, children }: { id: string; children: ReactNode
 interface SectionProps {
   id: string;
   title: string;
-  /**
-   * `line`: en papel, separada por una línea con cruces. `ink`: campo de tinta.
-   * `plain`: solo el título, sin separación.
-   */
-  surface?: 'line' | 'ink' | 'plain';
-  /** A la derecha del título, cuando hay sitio. */
-  aside?: ReactNode;
+  /** `line`: en papel, separada por una línea con cruces. `plain`: solo el título, sin separación. */
+  surface?: 'line' | 'plain';
   children?: ReactNode;
 }
 
-export function Section({ id, title, surface = 'line', aside, children }: SectionProps) {
+export function Section({ id, title, surface = 'line', children }: SectionProps) {
   const titleId = `t-${id}`;
   const heading = <SectionTitle id={titleId}>{title}</SectionTitle>;
 
@@ -36,15 +31,10 @@ export function Section({ id, title, surface = 'line', aside, children }: Sectio
     );
   }
 
-  const look = surface === 'ink' ? `field ink ${styles.ink}` : styles.line;
-
   return (
-    <section id={id} className={`${styles.section} ${look}`} aria-labelledby={titleId}>
+    <section id={id} className={`${styles.section} ${styles.line}`} aria-labelledby={titleId}>
       <div className={`wrap ${styles.inner}`}>
-        <Reveal className={styles.head}>
-          {heading}
-          {aside}
-        </Reveal>
+        <Reveal className={styles.head}>{heading}</Reveal>
         {children}
       </div>
     </section>
