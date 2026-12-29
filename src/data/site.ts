@@ -8,7 +8,7 @@ export const SITE = {
   summary: [
     'Frontend con React y Tailwind CSS',
     'Backend con Spring Boot y Node.js',
-    'Experiencia en agentes de IA y herramientas de terminal',
+    'Flujos de desarrollo con agentes de IA y herramientas CLI (Claude Code, Git, Warp)',
   ],
   email: 'ericjahirbm@gmail.com',
   github: 'https://github.com/yar7c',
