@@ -4,12 +4,31 @@ Registro de cada etapa: qué se hizo y por qué. Las entradas más recientes van
 
 | # | Fecha | Etapa | Estado |
 |---|---|---|---|
+| 6 | 2026-12-28 | Demos | Completada |
 | 5 | 2026-12-28 | NextGrade | Completada |
 | 4 | 2026-12-28 | Tablero y metodología | Completada |
 | 3 | 2026-12-28 | Marco | Completada |
 | 2 | 2026-12-28 | Datos y piezas | Completada |
 | 1 | 2026-12-28 | Base | Completada |
 | 0 | 2026-12-28 | Repositorio y documentos | Completada |
+
+---
+
+## Etapa 6 — Demos
+
+**Estado:** completada.
+
+**Motivo:** las dos demos enseñan lo que se sabe hacer en la parte que se ve y en la que no.
+
+**Cambios:** módulos `interfaz` (estilo, esquinas, espacio, clases a la vista y componente "Avisos") y `servidor` (recorrido, "Simular fallo" y primera petición sola). La petición ahora es real: ruta `app/api/tecnologias`, servicio `technologiesApi` y las reglas del contrato en `domain/api.ts`. `Segmented` admite botones de radio. Las notas bajo cada demo dicen lo que de verdad ocurre.
+
+Diferencias con el prototipo:
+
+- Si se cambia lo pedido con una petición en camino, se cancela y sale la nueva (el prototipo también acababa mostrando lo recién elegido).
+- Sin red aparece "No se pudo conectar", sin código y sin la pista de "Simular fallo".
+- Sin JavaScript, "Navegador" sale ya marcado.
+
+**Verificación:** `pnpm check` pasa, con pruebas de las reglas y del servicio con `fetch` simulado. La ruta se llamó con el servidor en marcha: 200, 400, 503 y 405 para otros métodos. A 1280 × 600, 390 × 844 y 320 px, en claro y oscuro, las dos demos miden igual que en el prototipo; el recorrido sigue la misma secuencia y dura lo mismo. Probados en Chromium: controles con ratón y teclado, orden al cambiar de ancho sin perder estado, guardar, cancelación, respuesta lenta, error 500, sin red, movimiento reducido y sin JavaScript. El menú marca "Demos" al bajar a mano también a 390 px. Sin fallos de accesibilidad automática ni avisos en desarrollo. Al simular el fallo, el navegador anota el 503 en la consola: es propio de una petición real.
 
 ---
 

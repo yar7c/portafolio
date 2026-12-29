@@ -1,6 +1,6 @@
 # Plan de construcción del portafolio
 
-> **Estado:** etapas 0 a 5 hechas; sigue la 6 (28-12-2026).
+> **Estado:** etapas 0 a 6 hechas; sigue la 7 (28-12-2026).
 > **Referencia visual y de contenido:** el prototipo en HTML, CSS y JavaScript (fuera de este repositorio).
 
 ## Idea
@@ -62,7 +62,7 @@ portafolio/
     ├── components/ui/     Section, Panel, Segmented, Button, Icon, Reveal
     ├── services/          salida al exterior: technologiesApi, clipboard
     ├── domain/            tipos y reglas puras, con sus pruebas
-    └── data/              contenido: technologies, site, method, terminal
+    └── data/              contenido: technologies, site, sections, method, terminal, project, demos
 ```
 
 ### Capas

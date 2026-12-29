@@ -1,10 +1,12 @@
 import { Section } from '@/components/ui/Section';
 import { DEMOS, SECTIONS } from '@/data/sections';
 import { Header } from '@/modules/cabecera';
+import { InterfaceDemo } from '@/modules/interfaz';
 import { Method } from '@/modules/metodologia';
 import { Footer } from '@/modules/pie';
 import { Hero } from '@/modules/portada';
 import { ProjectStack, ProjectWindow } from '@/modules/proyecto';
+import { ServerDemo } from '@/modules/servidor';
 import { TechBoard } from '@/modules/tablero';
 
 export default function Home() {
@@ -25,10 +27,13 @@ export default function Home() {
         <Section id={method.id} title={method.title}>
           <Method />
         </Section>
-        {/* Las demos, por ahora solo con su título. */}
         <div id={demos.id}>
-          <Section id={DEMOS.interface.id} title={DEMOS.interface.title} />
-          <Section id={DEMOS.server.id} title={DEMOS.server.title} />
+          <Section id={DEMOS.interface.id} title={DEMOS.interface.title}>
+            <InterfaceDemo />
+          </Section>
+          <Section id={DEMOS.server.id} title={DEMOS.server.title}>
+            <ServerDemo />
+          </Section>
         </div>
       </main>
       <Footer />

@@ -2,7 +2,7 @@
 
 Única referencia entre la demo "Servidor" y su ruta. Un cambio se escribe aquí primero y después en el código.
 
-> **Estado:** borrador (28-12-2026).
+> **Estado:** implementado (28-12-2026).
 
 ## `GET /api/tecnologias`
 
@@ -16,6 +16,8 @@
 | 200 | El grupo existe | `TechnologiesResponse` |
 | 400 | Falta `grupo` o no existe | `ApiError`: "Grupo no válido" |
 | 503 | `fallo=1` | `ApiError`: "No se pudo conectar" |
+
+El grupo se comprueba primero: si no es válido, la respuesta es 400 aunque venga `fallo=1`.
 
 ```ts
 type TechGroup = 'frontend' | 'backend' | 'herramientas';

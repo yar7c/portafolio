@@ -1,0 +1,96 @@
+.lab { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+.controls { display: grid; align-content: center; gap: 1.25rem; }
+
+.range { display: grid; gap: 0.25rem; font-size: var(--text-small); font-weight: 600; }
+.range input { width: 100%; height: 2.75rem; margin: 0; }
+
+.classes {
+  justify-self: stretch;
+  min-height: 3.5em;
+  padding: 0.75rem 1rem;
+  border-radius: var(--r-card);
+  background: var(--soft);
+  font-family: ui-monospace, 'Cascadia Code', Consolas, Menlo, monospace;
+  font-size: var(--text-mini);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.stage { display: grid; justify-items: center; gap: 0.75rem; }
+
+/* El componente de ejemplo. `--r` y `--p` los ponen los controles. */
+.sample {
+  display: grid;
+  gap: 0.75rem;
+  width: min(100%, 24rem);
+  min-width: 0;
+  padding: var(--p);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  transition: border-radius var(--base) var(--ease-out-soft), padding var(--base) var(--ease-out-soft);
+}
+
+.row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 2.75rem; }
+
+.switch {
+  --spring: linear(0, 0.064, 0.209, 0.383, 0.554, 0.703, 0.822, 0.911, 0.971, 1.009, 1.029, 1.038, 1.038, 1.034, 1.027, 1.02, 1.014, 1.009, 1.005, 1.002, 1);
+
+  position: relative;
+  flex: none;
+  width: 3rem;
+  height: 1.75rem;
+  border: 1.5px solid var(--control);
+  border-radius: 99px;
+  background: var(--bg);
+  transition: background-color var(--fast), border-color var(--fast);
+}
+
+/* Zona de toque más alta que el dibujo. */
+.switch::before { content: ''; position: absolute; inset: -0.5rem 0; }
+
+.switch span {
+  position: absolute;
+  top: 0.1875rem;
+  left: 0.1875rem;
+  width: 1.0625rem;
+  height: 1.0625rem;
+  border-radius: 50%;
+  background: var(--control);
+  transition: transform var(--base) var(--spring), background-color var(--fast);
+}
+
+.switch[aria-checked='true'] { border-color: var(--text); background: var(--text); }
+.switch[aria-checked='true'] span { background: var(--bg); transform: translateX(1.25rem); }
+
+.save {
+  min-height: 2.75rem;
+  border: 2px solid var(--text);
+  border-radius: calc(var(--r) * 0.6);
+  background: var(--text);
+  color: var(--bg);
+  font-weight: 600;
+  transition: scale var(--fast) var(--ease-out-soft), background-color var(--fast), color var(--fast);
+}
+
+.save:active { scale: 0.97; }
+.save[aria-busy='true'] { cursor: progress; }
+.sample[data-style='suave'] .save { border-color: var(--soft); background: var(--soft); color: var(--text); }
+.sample[data-style='contorno'] .save { background: none; color: var(--text); }
+
+/* Antes de que responda el JavaScript, en estrecho ya se ve primero la vista previa. */
+@media not all and (min-width: 64rem) {
+  .stage { order: -1; }
+}
+
+@media (min-width: 64rem) {
+  .lab { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+}
+
+@media (pointer: fine) {
+  .row { min-height: 2.25rem; }
+  .sample { gap: 0.5rem; }
+}
+
+@media (forced-colors: active) {
+  .switch[aria-checked='true'] span { background: Highlight; }
+}
