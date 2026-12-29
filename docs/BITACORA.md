@@ -4,6 +4,7 @@ Registro de cada etapa: qué se hizo y por qué. Las entradas más recientes van
 
 | # | Fecha | Etapa | Estado |
 |---|---|---|---|
+| 7 | 2026-12-28 | Publicación | Preparada en local; falta desplegar y probar |
 | 6 | 2026-12-28 | Demos | Completada |
 | 5 | 2026-12-28 | NextGrade | Completada |
 | 4 | 2026-12-28 | Tablero y metodología | Completada |
@@ -11,6 +12,18 @@ Registro de cada etapa: qué se hizo y por qué. Las entradas más recientes van
 | 2 | 2026-12-28 | Datos y piezas | Completada |
 | 1 | 2026-12-28 | Base | Completada |
 | 0 | 2026-12-28 | Repositorio y documentos | Completada |
+
+---
+
+## Etapa 7 — Publicación
+
+**Estado:** preparada en local. **Pendientes el despliegue y las pruebas en Safari, Firefox y un teléfono.**
+
+**Motivo:** dejarlo todo listo para publicar, sin publicar nada.
+
+**Cambios:** metadatos con tarjeta para redes (`opengraph-image.tsx`, en blanco y negro, con el nombre y el oficio) y `metadataBase` según las variables de Vercel (`domain/siteUrl.ts`); `.github/workflows/check.yml`, que ejecuta `pnpm check` en cada pull request; pasos de publicación en `docs/PUBLICAR.md`. La tarjeta usa la fuente de `ImageResponse`, que no admite la del sitio (woff2).
+
+**Verificación:** `pnpm check` pasa, también en una copia recién clonada. Compilando con las variables de Vercel cambian la dirección canónica y la de la imagen. Revisión de la página entera contra el prototipo a 1280 × 600, 390 × 844 y 320 px, en claro y oscuro: las siete partes miden igual, el teclado las recorre en el mismo orden con el foco visible, y con movimiento reducido y sin JavaScript se comporta igual. Sin errores de consola ni fallos de accesibilidad automática. No se ha ejecutado nada en GitHub ni en Vercel: la comprobación automática no ha corrido todavía.
 
 ---
 

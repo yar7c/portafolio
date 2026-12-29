@@ -2,7 +2,7 @@
 
 Portafolio web de Eric Bocanegra, construido con Next.js por etapas.
 
-> **Estado:** etapa 6 (demos). La página está completa; falta preparar la publicación.
+> **Estado:** etapa 7 preparada en local. La página está completa; pendientes el despliegue y las pruebas en Safari, Firefox y un teléfono.
 
 ## Comandos
 
@@ -20,6 +20,7 @@ Solo pnpm.
 - [Plan de construcción](docs/PLAN.md): metodología, arquitectura y etapas.
 - [Contrato de la API](docs/API.md)
 - [Bitácora](docs/BITACORA.md): qué se hizo en cada etapa.
+- [Cómo publicar](docs/PUBLICAR.md): pasos sin ejecutar.
 
 ## Ramas
 

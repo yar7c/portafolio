@@ -3,6 +3,7 @@ import localFont from 'next/font/local';
 import type { ReactNode } from 'react';
 import { IconSprite } from '@/components/ui/Icon';
 import { SITE } from '@/data/site';
+import { siteUrl } from '@/domain/siteUrl';
 import { Providers } from './providers';
 import './globals.css';
 
@@ -13,10 +14,14 @@ const hostGrotesk = localFont({
   display: 'swap',
 });
 
+// La imagen de la tarjeta sale de `opengraph-image.tsx`.
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl(process.env)),
   title: SITE.title,
   description: SITE.description,
-  openGraph: { type: 'website', locale: 'es', title: SITE.title, description: SITE.description },
+  alternates: { canonical: '/' },
+  openGraph: { type: 'website', locale: 'es', url: '/', siteName: SITE.name, title: SITE.title, description: SITE.description },
+  twitter: { card: 'summary_large_image', title: SITE.title, description: SITE.description },
 };
 
 export const viewport: Viewport = {

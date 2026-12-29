@@ -1,6 +1,6 @@
 # Plan de construcción del portafolio
 
-> **Estado:** etapas 0 a 6 hechas; sigue la 7 (28-12-2026).
+> **Estado:** etapas 0 a 6 hechas y la 7 preparada en local (28-12-2026). **Pendientes el despliegue y las pruebas en Safari, Firefox y un teléfono**; los pasos están en `docs/PUBLICAR.md`.
 > **Referencia visual y de contenido:** el prototipo en HTML, CSS y JavaScript (fuera de este repositorio).
 
 ## Idea
@@ -43,7 +43,8 @@ Una sola aplicación.
 ```
 portafolio/
 ├── CLAUDE.md, README.md
-├── docs/                  PLAN.md, API.md, BITACORA.md
+├── .github/workflows/     check.yml
+├── docs/                  PLAN.md, API.md, BITACORA.md, PUBLICAR.md
 ├── public/nextgrade/      el prototipo de NextGrade, tal cual
 └── src/
     ├── app/               rutas y armado de la página
