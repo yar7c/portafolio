@@ -1,0 +1,38 @@
+/* Las letras del título entran una tras otra con CSS, desde la primera pintura. */
+.letter {
+  display: inline-block;
+  white-space: pre;
+  transition: transform 220ms var(--ease-out-soft), color 220ms;
+  animation: letter-in 500ms var(--ease-out-soft) backwards;
+  animation-delay: calc(var(--i) * 22ms);
+}
+
+/* Las cercanas al puntero suben y se quedan en contorno. El relleno se pinta
+   encima del trazo para que no se vean los cruces internos de cada letra. */
+.letter[data-near] {
+  color: var(--bg);
+  transform: translateY(-0.07em);
+  -webkit-text-stroke: 0.03em var(--text);
+  paint-order: stroke fill;
+}
+
+@keyframes letter-in {
+  from { opacity: 0; transform: translateY(50%); }
+}
+
+/* La pantalla de la terminal. Alto fijo, para que nada se mueva mientras se escribe. */
+.screen {
+  height: calc(7 * 1.75em + 1.75rem);
+  padding: 0.875rem 1rem;
+  overflow: clip;
+  font-family: ui-monospace, 'Cascadia Code', Consolas, Menlo, monospace;
+  font-size: var(--text-mini);
+  line-height: 1.75;
+  white-space: pre-wrap;
+}
+
+.screen code { font: inherit; }
+.line { display: block; color: var(--muted); }
+.command { color: var(--text); }
+.ask { color: var(--text); font-weight: 700; }
+.typing::after { content: '▍' / ''; }

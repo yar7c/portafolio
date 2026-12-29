@@ -32,3 +32,5 @@
 @media (prefers-reduced-motion: reduce) {
   .core, .bite, .rays, .toggle { transition: none; }
 }
+
+:global(:root:not([data-js])) .toggle { display: none; }

@@ -2,7 +2,7 @@
 
 Portafolio web de Eric Bocanegra, construido con Next.js por etapas.
 
-> **Estado:** etapa 2 (datos y piezas). El contenido, las reglas y las piezas de interfaz están listos para montar las secciones.
+> **Estado:** etapa 3 (marco). Funcionan la cabecera, la portada y el contacto; las secciones centrales tienen solo su título.
 
 ## Comandos
 

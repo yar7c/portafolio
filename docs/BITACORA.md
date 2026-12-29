@@ -4,9 +4,29 @@ Registro de cada etapa: qué se hizo y por qué. Las entradas más recientes van
 
 | # | Fecha | Etapa | Estado |
 |---|---|---|---|
+| 3 | 2026-12-28 | Marco | Completada |
 | 2 | 2026-12-28 | Datos y piezas | Completada |
 | 1 | 2026-12-28 | Base | Completada |
 | 0 | 2026-12-28 | Repositorio y documentos | Completada |
+
+---
+
+## Etapa 3 — Marco
+
+**Estado:** completada.
+
+**Motivo:** tener la página recorrible de arriba abajo, como el prototipo, antes de llenar las secciones centrales.
+
+**Cambios:** módulos `cabecera` (menú con píldora, botón "Menú" en estrecho y línea de progreso), `portada` (título y terminal) y `pie` (contacto y copiar), armados en `page.tsx`. Proyecto, Tecnologías, Metodología, Interfaz y Servidor están solo con su título.
+
+Diferencias con el prototipo, todas para no dar saltos al cargar o por accesibilidad:
+
+- Las letras del título entran con CSS, desde la primera pintura.
+- Lo que ya está a la vista al cargar no vuelve a subir; lo de más abajo, sí.
+- La terminal se pinta vacía hasta que empieza a escribir. Sin JavaScript muestra sus dos primeras líneas.
+- "Copiar correo" es el nombre del botón solo en reposo: al avisar "Copiado", el nombre coincide con lo que se lee.
+
+**Verificación:** `pnpm check` pasa. Comparada con el prototipo a 1280 × 600, 390 × 844 y 320 px, en claro y oscuro; el pie mide igual en las seis combinaciones. Probados en Chrome: marcado del menú y píldora, "Menú" (elegir, tocar fuera, Escape, salida del foco y ensanchar), foco en la cabecera sin desplazar la página, poco alto, salto al contenido, terminal, letras, tema, copiar y su alternativa, movimiento reducido y sin JavaScript. Sin fallos de accesibilidad automática ni mensajes en consola, tampoco de hidratación en desarrollo. El marcado del menú se probó dando alto a las secciones vacías: tal como están, son tan bajas que se marca la siguiente.
 
 ---
 
