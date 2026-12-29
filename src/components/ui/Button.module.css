@@ -1,0 +1,34 @@
+/* El principal va relleno y se vacía al señalarlo; el secundario, al revés. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.25rem;
+  border: 1.5px solid var(--text);
+  border-radius: 99px;
+  background: var(--text);
+  color: var(--bg);
+  font-size: var(--text-small);
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+  transition: scale var(--fast) var(--ease-out-soft);
+}
+
+.line { background: var(--bg); color: var(--text); }
+
+/* Solo con ratón: en un móvil, el botón se quedaría invertido después de tocarlo. */
+@media (hover: hover) {
+  .button:hover {
+    background: var(--bg);
+    color: var(--text);
+    transition: scale var(--fast) var(--ease-out-soft), background-color var(--fast), color var(--fast);
+  }
+
+  .line:hover { background: var(--text); color: var(--bg); }
+}
+
+.button:active { scale: 0.97; }

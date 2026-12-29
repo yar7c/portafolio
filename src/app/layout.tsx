@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import type { ReactNode } from 'react';
+import { IconSprite } from '@/components/ui/Icon';
 import { SITE } from '@/data/site';
 import { Providers } from './providers';
 import './globals.css';
@@ -27,9 +28,14 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    // next-themes pone el tema antes de pintar: React no debe quejarse por ello.
+    // next-themes y el script de abajo ponen atributos antes de pintar: React no debe quejarse.
     <html lang="es" className={hostGrotesk.variable} suppressHydrationWarning>
+      <head>
+        {/* Marca que hay JavaScript antes de pintar, para que nada salte al cargar. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.dataset.js=''" }} />
+      </head>
       <body>
+        <IconSprite />
         <Providers>{children}</Providers>
       </body>
     </html>

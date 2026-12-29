@@ -1,0 +1,55 @@
+.section {
+  --pad: clamp(2rem, 5svh, 4.5rem);
+
+  position: relative;
+  padding-block: var(--pad);
+}
+
+/* Las secciones en papel se separan con una línea y una cruz en cada extremo. */
+.line { border-top: 1px solid var(--line); }
+.inner { position: relative; }
+
+.line > .inner::before,
+.line > .inner::after {
+  content: '+' / '';
+  position: absolute;
+  top: calc(-1 * var(--pad) - 0.8rem);
+  color: var(--muted);
+  font: 300 1.5rem/1.5rem system-ui, sans-serif;
+}
+
+.line > .inner::before { left: calc(var(--edge) - 0.4rem); }
+.line > .inner::after { right: calc(var(--edge) - 0.4rem); }
+
+/* Al llegar por un enlace, el título queda cerca de la cabecera y no a media pantalla. */
+.plain {
+  padding-top: var(--section);
+  scroll-margin-top: calc(1.5rem - var(--section));
+}
+
+.ink { margin-block: 0 var(--inset); }
+
+.head { display: grid; gap: 0.75rem; margin-bottom: clamp(1rem, 3svh, 2rem); }
+
+.title {
+  font-size: clamp(1.5rem, min(2.6vw, 5.5svh), 2.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+
+/* El campo se abre al entrar. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .ink { animation: open-field linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
+  }
+}
+
+@keyframes open-field {
+  from { scale: 0.93; }
+  to { scale: 1; }
+}
+
+@media (min-width: 64rem) {
+  .section { --pad: clamp(1.25rem, 4svh, 4.5rem); }
+  .head { grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 2rem; }
+}

@@ -1,0 +1,22 @@
+.box {
+  min-width: 0;
+  overflow: clip;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--bg);
+  accent-color: var(--text);
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.625rem 0.75rem;
+  border-bottom: 1px solid var(--line);
+  font-size: var(--text-ui);
+  font-weight: 600;
+}
+
+.body { padding: clamp(0.875rem, 3svh, 1.5rem); }

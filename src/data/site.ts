@@ -1,6 +1,17 @@
+// El título grande va en dos líneas; junto, es el oficio.
+const roleRows = ['Desarrollador', 'web junior'] as const;
+
 export const SITE = {
   name: 'Eric Bocanegra',
-  role: 'Desarrollador web junior',
+  role: roleRows.join(' '),
+  roleRows,
+  summary: [
+    'Frontend con React y Tailwind CSS',
+    'Backend con Spring Boot y Node.js',
+    'Experiencia en agentes de IA y herramientas de terminal',
+  ],
+  email: 'ericjahirbm@gmail.com',
+  github: 'https://github.com/yar7c',
   title: 'Eric Bocanegra · Desarrollador web junior',
   description: 'Desarrollador web junior. Frontend y backend, con experiencia en agentes de IA y herramientas de terminal.',
   themeColor: { light: '#ffffff', dark: '#0a0a0a' },

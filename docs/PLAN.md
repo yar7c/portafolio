@@ -1,6 +1,6 @@
 # Plan de construcción del portafolio
 
-> **Estado:** etapas 0 y 1 hechas; sigue la 2 (28-12-2026).
+> **Estado:** etapas 0 a 2 hechas; sigue la 3 (28-12-2026).
 > **Referencia visual y de contenido:** el prototipo en HTML, CSS y JavaScript (fuera de este repositorio).
 
 ## Idea
@@ -82,7 +82,7 @@ Un módulo nunca importa otro módulo: se juntan en `app/page.tsx`.
 
 | Capa | Métodos |
 |---|---|
-| `domain` | `isTechGroup`, `technologiesByGroup`, `activeSection` (qué marca el menú), `tailwindClasses` |
+| `domain` | `isTechGroup`, `technologiesByGroup`, `activeSection` (qué marca el menú), `lineKind`, `tailwindClasses` |
 | `services` | `fetchTechnologies(group, { fail, signal })`, `copyText` |
 | hooks | `useScrollSpy`, `useMenu`, `useTerminal`, `useBoard`, `useProjectWindow`, `useInterfaceDemo`, `useServerRequest`, `useCopy` |
 

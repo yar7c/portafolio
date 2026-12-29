@@ -4,8 +4,21 @@ Registro de cada etapa: qué se hizo y por qué. Las entradas más recientes van
 
 | # | Fecha | Etapa | Estado |
 |---|---|---|---|
+| 2 | 2026-12-28 | Datos y piezas | Completada |
 | 1 | 2026-12-28 | Base | Completada |
 | 0 | 2026-12-28 | Repositorio y documentos | Completada |
+
+---
+
+## Etapa 2 — Datos y piezas
+
+**Estado:** completada.
+
+**Motivo:** que las secciones se monten sobre contenido, reglas y piezas que existen una sola vez.
+
+**Cambios:** `data/` (21 tecnologías en tres grupos, textos, secciones y sesiones de la terminal). `domain/`: grupos de tecnologías, qué sección marca el menú y clase de cada línea de la terminal, con sus pruebas. `components/ui/`: `Section`, `Panel`, `Segmented` (por ahora con botones; la variante de opciones llega con las demos), `Button`, `Icon` con los símbolos del prototipo y `Reveal`. `services/clipboard.ts`. En `globals.css`: variables compartidas, campo, movimiento reducido y la marca de "hay JavaScript", que `layout.tsx` pone antes de pintar.
+
+**Verificación:** `pnpm check` pasa, con 13 pruebas. La página compilada no tiene fallos de accesibilidad automática, desbordes ni mensajes en consola a 1280 × 600, 390 × 844 y 320 px, en claro y oscuro. Las piezas visuales se comparan con el prototipo al montarlas, desde la etapa 3.
 
 ---
 

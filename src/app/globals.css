@@ -1,5 +1,8 @@
 @import 'tailwindcss';
 
+/* Lo que solo tiene sentido con JavaScript se oculta sin él (ver layout.tsx). */
+@custom-variant no-js (&:where(:root:not([data-js]) *));
+
 /* Variables que usan las utilidades de Tailwind (bg-page, text-fg, border-line...). */
 @theme inline {
   --color-page: var(--bg);
@@ -12,7 +15,8 @@
   --font-sans: var(--font-host), system-ui, sans-serif;
 }
 
-@theme {
+/* `static`: los CSS Modules también las usan. */
+@theme static {
   --text-mini: 0.8125rem;
   --text-ui: 0.875rem;
   --text-small: 0.9375rem;
@@ -57,6 +61,14 @@
     --gutter: clamp(1rem, 4vw, 3rem);
     --section: clamp(3.5rem, 6vw, 6rem);
     --page: clamp(66rem, 64vw, 84rem);
+    --gap: clamp(1.5rem, 4vw, 4rem);
+
+    /* Radios: cuanto más dentro, más pequeño. */
+    --r-field: clamp(1.25rem, 3vw, 2rem);
+    --r-window: 1.125rem;
+
+    --fast: 160ms;
+    --base: 280ms;
   }
 
   :root[data-theme='light'] { color-scheme: light; }
@@ -69,6 +81,15 @@
   html {
     scroll-padding-top: calc(var(--header) + var(--inset));
     scrollbar-color: var(--control) var(--bg);
+  }
+
+  /* Con poco alto, la cabecera no se queda fija. */
+  @media (max-height: 30rem) {
+    html { scroll-padding-top: var(--inset); }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
   }
 
   body {
@@ -92,6 +113,8 @@
     text-wrap: balance;
   }
 
+  p, dd { text-wrap: pretty; }
+
   button { cursor: pointer; }
 
   :focus-visible {
@@ -113,6 +136,20 @@
     padding-inline: var(--edge);
   }
 
+  /* Campo: un bloque de borde a borde. El texto de dentro sigue en el mismo eje.
+     Recorta con `clip` y no con `hidden`: así un enlace o el foco no pueden
+     desplazarlo por dentro. */
+  .field {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    margin: var(--inset);
+    border-radius: var(--r-field);
+    background: var(--bg);
+  }
+
+  .field > .wrap { --edge: var(--gutter); }
+
   .skip-link {
     position: fixed;
     top: 0.625rem;
@@ -133,4 +170,12 @@
 ::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
+}
+
+/* Con movimiento reducido, los mismos cambios, al instante. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
